@@ -31,5 +31,33 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.Property(p => p.Name).HasMaxLength(100);
         });
+
+        modelBuilder.Entity<Shift>(e =>
+        {
+            e.HasOne(s => s.Period)
+                .WithMany(p => p.Shifts)
+                .HasForeignKey(s => s.PeriodId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            e.HasOne(s => s.Role)
+                .WithMany(r => r.Shifts)
+                .HasForeignKey(s => s.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Assignment>(e =>
+        {
+            e.HasIndex(a => new { a.ShiftId, a.MemberId }).IsUnique();
+
+            e.HasOne(a => a.Shift)
+                .WithMany(s => s.Assignments)
+                .HasForeignKey(a => a.ShiftId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            e.HasOne(a => a.Member)
+                .WithMany(m => m.Assignments)
+                .HasForeignKey(a => a.MemberId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
     }
 }
