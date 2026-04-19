@@ -11,6 +11,33 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Shift> Shifts => Set<Shift>();
     public DbSet<Assignment> Assignments => Set<Assignment>();
 
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        var now = DateTime.UtcNow;
+
+        foreach (var entry in ChangeTracker.Entries()
+                     .Where(e => e.State == EntityState.Added))
+        {
+            var createdProp = entry.Properties
+                .FirstOrDefault(p => p.Metadata.Name == nameof(Member.CreatedAtUtc));
+
+            if (createdProp != null && createdProp.CurrentValue is DateTime dt && dt == default)
+            {
+                createdProp.CurrentValue = now;
+            }
+
+            var assignedProp = entry.Properties
+                .FirstOrDefault(p => p.Metadata.Name == nameof(Assignment.AssignedAtUtc));
+
+            if (assignedProp != null && assignedProp.CurrentValue is DateTime at && at == default)
+            {
+                assignedProp.CurrentValue = now;
+            }
+        }
+
+        return base.SaveChangesAsync(cancellationToken);
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Member>(e =>

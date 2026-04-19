@@ -5,7 +5,7 @@ public class Assignment
     public Guid Id { get; set; }
     public Guid ShiftId { get; set; }
     public Guid MemberId { get; set; }
-    public DateTime AssignedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime AssignedAtUtc { get; set; }
 
     public Shift Shift { get; set; } = null!;
     public Member Member { get; set; } = null!;

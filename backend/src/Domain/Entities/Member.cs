@@ -8,7 +8,7 @@ public class Member
     public required string Email { get; set; }
     public required string PasswordHash { get; set; }
     public bool IsAdmin { get; set; }
-    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedAtUtc { get; set; }
 
     public ICollection<Assignment> Assignments { get; set; } = [];
 }
