@@ -11,7 +11,19 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Shift> Shifts => Set<Shift>();
     public DbSet<Assignment> Assignments => Set<Assignment>();
 
+    public override int SaveChanges()
+    {
+        ApplyTimestamps();
+        return base.SaveChanges();
+    }
+
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        ApplyTimestamps();
+        return base.SaveChangesAsync(cancellationToken);
+    }
+
+    private void ApplyTimestamps()
     {
         var now = DateTime.UtcNow;
 
@@ -34,8 +46,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 assignedProp.CurrentValue = now;
             }
         }
-
-        return base.SaveChangesAsync(cancellationToken);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -46,6 +56,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(m => m.Email).HasMaxLength(256);
             e.Property(m => m.FirstName).HasMaxLength(100);
             e.Property(m => m.LastName).HasMaxLength(100);
+            e.Property(m => m.PasswordHash).HasMaxLength(256);
         });
 
         modelBuilder.Entity<Role>(e =>
