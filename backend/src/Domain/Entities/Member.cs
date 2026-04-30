@@ -9,6 +9,8 @@ public class Member
     public required string PasswordHash { get; set; }
     public bool IsAdmin { get; set; }
     public DateTime CreatedAtUtc { get; set; }
+    public string? RefreshTokenHash { get; set; }
+    public DateTime? RefreshTokenExpiresAtUtc { get; set; }
 
     public ICollection<Assignment> Assignments { get; set; } = [];
 }

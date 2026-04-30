@@ -57,6 +57,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(m => m.FirstName).HasMaxLength(100);
             e.Property(m => m.LastName).HasMaxLength(100);
             e.Property(m => m.PasswordHash).HasMaxLength(256);
+            e.Property(m => m.RefreshTokenHash).HasMaxLength(256);
         });
 
         modelBuilder.Entity<Role>(e =>
