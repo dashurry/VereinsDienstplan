@@ -1,0 +1,67 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+  <div class="w-full max-w-md space-y-8">
+    <div class="text-center">
+      <h1 class="text-3xl font-bold text-gray-900">VereinsDienstplan</h1>
+      <p class="mt-2 text-gray-600">Melde dich an, um fortzufahren</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="bg-white shadow-sm rounded-xl p-8 space-y-6">
+      @if (errorMessage()) {
+        <div class="rounded-lg bg-red-50 border border-red-200 p-4 text-sm text-red-700">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">E-Mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm
+                 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none
+                 transition-colors"
+          [class.border-red-500]="form.controls.email.touched && form.controls.email.invalid"
+          placeholder="name@verein.ch" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <p class="mt-1 text-sm text-red-600">Bitte gib eine gültige E-Mail-Adresse ein.</p>
+        }
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Passwort</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 shadow-sm
+                 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none
+                 transition-colors"
+          [class.border-red-500]="form.controls.password.touched && form.controls.password.invalid"
+          placeholder="••••••••" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <p class="mt-1 text-sm text-red-600">Passwort ist erforderlich.</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="isLoading()"
+        class="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm
+               hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+               disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+        @if (isLoading()) {
+          <span class="inline-flex items-center gap-2">
+            <svg class="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            Anmelden…
+          </span>
+        } @else {
+          Anmelden
+        }
+      </button>
+    </form>
+  </div>
+</div>
