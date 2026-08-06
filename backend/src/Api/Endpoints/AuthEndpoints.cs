@@ -114,5 +114,6 @@ public static class AuthEndpoints
         member.FirstName,
         member.LastName,
         member.Email,
-        member.IsAdmin);
+        member.IsAdmin,
+        member.CreatedAtUtc);
 }

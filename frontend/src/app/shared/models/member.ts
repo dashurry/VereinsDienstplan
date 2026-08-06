@@ -6,3 +6,10 @@ export interface Member {
   isAdmin: boolean;
   createdAtUtc: string;
 }
+
+export interface UpdateMemberRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  isAdmin: boolean;
+}

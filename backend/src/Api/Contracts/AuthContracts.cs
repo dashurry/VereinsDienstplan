@@ -26,4 +26,5 @@ public record MemberDto(
     string FirstName,
     string LastName,
     string Email,
-    bool IsAdmin);
+    bool IsAdmin,
+    DateTime CreatedAtUtc);

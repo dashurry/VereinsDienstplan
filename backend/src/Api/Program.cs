@@ -17,6 +17,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
+        // Keep the raw JWT claim names (e.g. "sub") instead of remapping them
+        // to the legacy ClaimTypes.* URIs, so member ids read back as "sub".
+        options.MapInboundClaims = false;
+
         var jwtSection = builder.Configuration.GetSection("Jwt");
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -31,7 +35,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy("Admin", policy => policy.RequireClaim("isAdmin", "true")));
 
 builder.Services.AddCors(options =>
 {
@@ -60,6 +65,7 @@ app.UseAuthorization();
 
 app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
 app.MapAuthEndpoints();
+app.MapMemberEndpoints();
 
 app.Run();
 

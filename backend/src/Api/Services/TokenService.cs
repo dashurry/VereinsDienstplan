@@ -16,13 +16,6 @@ public sealed class TokenService(IConfiguration configuration)
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt["Key"]!));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
-        var claims = new Dictionary<string, object>
-        {
-            [JwtRegisteredClaimNames.Sub] = member.Id.ToString(),
-            [JwtRegisteredClaimNames.Email] = member.Email,
-            ["isAdmin"] = member.IsAdmin.ToString().ToLowerInvariant()
-        };
-
         var expirationMinutes = int.Parse(_jwt["AccessTokenExpirationMinutes"] ?? "15");
 
         var descriptor = new SecurityTokenDescriptor
